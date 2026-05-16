@@ -167,7 +167,7 @@ function doRegister(){
   if(!nm||!em||!pw){toast('Please fill all fields','error');return;}
   if(pw.length<6){toast('Password must be at least 6 characters','error');return;}
   if(DB.users.find(u=>u.email===em)){toast('Email already registered – please sign in','error');return;}
-  const u={email:em,role,nm};
+  const u={email:em,role,nm,pw};
   if(role==='student'){
     // no college ID required per spec
   } else if(role==='operator'){
@@ -199,12 +199,13 @@ function doRegister(){
 function doLogin(){
   const em=document.getElementById('li-em').value.trim().toLowerCase();
   const pw=document.getElementById('li-pw').value;
-  if(!em||!pw){toast('Enter email and password','error');return;}
+  if(!em||!pw){toast('Please enter your email and password','error');return;}
   const u=DB.users.find(u=>u.email===em);
-  if(!u){toast('Account not found – please register first','error');return;}
-  if(u.role!==S.role){toast(`This is a ${u.role} account. Go back and select ${u.role}`,'error');return;}
+  if(!u){toast('No account found with this email. Please register first.','error');return;}
+  if(u.pw!==pw){toast('Incorrect password. Please try again.','error');return;}
+  if(u.role!==S.role){toast(`This is a ${u.role} account. Go back and select the correct role.`,'error');return;}
   S.user=u;
-  toast(`Welcome back, ${u.nm.split(' ')[0]}! 👋`,'success');
+  toast(`Welcome back, ${u.nm.split(' ')[0]}! Logged in successfully.`,'success');
   setTimeout(launch,400);
 }
 
